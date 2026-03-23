@@ -35,6 +35,7 @@ loadDotEnv()
 
 const DIST_DIR = path.join(__dirname, 'dist')
 const PORT = Number(process.env.PORT || 8787)
+const HOST = process.env.HOST || '0.0.0.0'
 
 const leetcodeQuery = `
   query userProfile($username: String!) {
@@ -311,7 +312,7 @@ const server = createServer(async (request, response) => {
   await serveStatic(requestUrl.pathname, response)
 })
 
-server.listen(PORT, '127.0.0.1', () => {
+server.listen(PORT, HOST, () => {
   const mode = process.argv.includes('--api-only') ? 'API' : 'app'
-  console.log(`Portfolio ${mode} server listening on http://localhost:${PORT}`)
+  console.log(`Portfolio ${mode} server listening on http://${HOST}:${PORT}`)
 })
