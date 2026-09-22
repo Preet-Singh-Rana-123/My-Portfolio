@@ -1,205 +1,201 @@
 import { useState } from 'react'
+import { ExternalLink, Maximize2, Play, Layers } from 'lucide-react'
+import { useUniverse } from '../context/useUniverse'
+import MediaModal from './MediaModal'
 
-function ProjectMedia({ project, onOpen, theme }) {
-  const isDark = theme === 'dark'
+export default function ProjectCard({ project, index }) {
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const { triggerThwip, personality } = useUniverse()
 
-  if (!project.media) return null
+  const handleOpenMedia = (e) => {
+    triggerThwip(e.clientX, e.clientY, 'ZOOM!')
+    setIsModalOpen(true)
+  }
 
-  return (
-    <button
-      type="button"
-      onClick={onOpen}
-      className="group/media block w-full max-w-4xl overflow-hidden rounded-[1.6rem] border border-black/10 bg-[var(--ink)] text-left shadow-[0_22px_50px_rgba(23,31,38,0.14)] transition hover:-translate-y-0.5"
-    >
-      <div className="flex items-center justify-between border-b border-white/10 bg-[linear-gradient(90deg,rgba(18,25,33,0.98),rgba(29,40,52,0.92))] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-white/65">
-        <span>{project.media.type === 'video' ? 'Project Demo' : 'Project Preview'}</span>
-        <span className="max-w-[55%] truncate text-right">{project.title}</span>
-      </div>
-
-      <div
-        className="relative"
-        style={{
-          background: isDark
-            ? 'linear-gradient(180deg, rgba(7,18,21,1), rgba(13,29,34,0.96))'
-            : 'linear-gradient(180deg, rgba(15,23,42,1), rgba(28,37,48,0.92))',
-        }}
-      >
-        {project.media.type === 'video' ? (
-          <video
-            className="aspect-[16/5.2] h-full w-full object-cover transition duration-200 group-hover/media:scale-[1.01]"
-            src={project.media.src}
-            autoPlay
-            loop
-            muted
-            playsInline
-          />
-        ) : (
-          <img
-            className="aspect-[16/5.2] h-full w-full object-cover transition duration-200 group-hover/media:scale-[1.01]"
-            src={project.media.src}
-            alt={project.media.alt}
-          />
-        )}
-
-        <div className="absolute inset-0 flex items-end justify-between bg-[linear-gradient(180deg,transparent,rgba(0,0,0,0.45))] p-4">
-          <span className="rounded-full bg-white/14 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-white backdrop-blur">
-            Click to expand
-          </span>
-          <span className="rounded-full bg-white/14 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-white backdrop-blur">
-            {project.media.type}
-          </span>
-        </div>
-      </div>
-    </button>
-  )
-}
-
-function ProjectMediaModal({ project, onClose, theme }) {
-  const isDark = theme === 'dark'
-
-  if (!project.media) return null
-
-  return (
-    <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-      onClick={onClose}
-    >
-      <div
-        className="relative w-full max-w-6xl overflow-hidden rounded-[1.75rem] border border-white/20 bg-[var(--paper)] shadow-[0_30px_80px_rgba(0,0,0,0.28)]"
-        onClick={(event) => event.stopPropagation()}
-      >
-        <button
-          type="button"
-          onClick={onClose}
-          className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[var(--ink)] text-xl font-semibold text-white"
-        >
-          ×
-        </button>
-
-        <div className="border-b border-black/10 px-6 py-5 pr-16">
-          <p className="text-xl font-semibold">{project.title}</p>
-          <p className="mt-1 text-sm text-[var(--muted)]">
-            {project.media.type === 'video' ? 'Project demo video' : 'Project screenshot'}
-          </p>
-        </div>
-
-        <div
-          className="max-h-[80vh] overflow-auto p-4 sm:p-6"
-          style={{ backgroundColor: isDark ? 'var(--surface-soft)' : '#f8f4ec' }}
-        >
-          {project.media.type === 'video' ? (
-            <video
-              className="mx-auto h-auto max-h-[72vh] w-full rounded-[1rem] border border-black/10 bg-black object-contain"
-              src={project.media.src}
-              controls
-              autoPlay
-              loop
-              muted
-              playsInline
-            />
-          ) : (
-            <img
-              className="mx-auto h-auto w-full rounded-[1rem] border border-black/10 bg-white object-contain"
-              src={project.media.src}
-              alt={project.media.alt}
-            />
-          )}
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function ProjectCard({ project, index, theme }) {
-  const [isOpen, setIsOpen] = useState(false)
-  const isDark = theme === 'dark'
+  const heroReview = personality?.projects?.[project.id]
 
   return (
     <>
-      <article
-        className="group relative overflow-hidden rounded-[1.9rem] border border-black/10 p-6 shadow-[0_20px_45px_rgba(23,31,38,0.06)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_30px_60px_rgba(23,31,38,0.1)] lg:p-7"
-        style={{
-          background: isDark
-            ? 'linear-gradient(180deg, rgba(17,31,36,0.98), rgba(11,22,26,0.96))'
-            : 'linear-gradient(180deg, rgba(255,255,255,0.98), rgba(248,243,234,0.96))',
-        }}
-      >
-        <div
-          className="absolute right-0 top-0 h-28 w-28 rounded-bl-[2rem]"
-          style={{
-            background: isDark
-              ? 'radial-gradient(circle at top right, rgba(77,184,167,0.16), transparent 72%)'
-              : 'radial-gradient(circle at top right, rgba(227,139,44,0.18), transparent 72%)',
-          }}
-        />
-
-        <div className="relative space-y-6">
-          <div className="flex items-center justify-between gap-4">
-            <div className="inline-flex items-center gap-3 rounded-full border border-black/10 bg-white/85 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-[var(--muted)]">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--ink)] text-[10px] text-white">
-                0{index + 1}
+      <article className="comic-panel group relative overflow-hidden rounded-xl bg-[var(--verse-card)] p-5 sm:p-7 transition-all hover:border-black">
+        {/* Comic Issue Header Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b-3 border-black pb-4">
+          <div className="flex items-center gap-3">
+            <span className="flex h-8 w-8 items-center justify-center rounded border-2 border-black bg-[var(--verse-accent)] font-comic text-base text-black shadow-[2px_2px_0px_#000]">
+              {project.issueNumber || `#0${index + 1}`}
+            </span>
+            <div>
+              <span className="font-comic text-sm tracking-wider uppercase text-[var(--verse-primary)]">
+                {project.dimension || 'MULTIVERSE MISSION'}
               </span>
-              Featured Project
+              <p className="font-tech text-xs text-[var(--verse-muted)]">{project.period}</p>
             </div>
-            <p className="text-sm font-medium text-[var(--muted)]">{project.period}</p>
           </div>
 
-          <div className="flex justify-center">
-            <ProjectMedia project={project} onOpen={() => setIsOpen(true)} theme={theme} />
+          <div className="flex items-center gap-2">
+            <span className="rounded border-2 border-black bg-[var(--verse-paper)] px-2.5 py-0.5 font-tech text-xs font-bold uppercase tracking-wider text-[var(--verse-text)] shadow-[2px_2px_0px_#000]">
+              {project.category}
+            </span>
           </div>
+        </div>
 
-          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-            <div className="space-y-5">
-              <div>
-                <h3 className="text-2xl font-semibold tracking-[-0.04em] text-[var(--ink)] sm:text-3xl">
-                  {project.title}
-                </h3>
-                <p className="mt-4 max-w-xl text-base leading-8 text-[var(--muted)]">
-                  {project.summary}
-                </p>
-                {project.description && (
-                  <p className="mt-4 max-w-xl text-sm leading-7 text-[var(--muted)]">
-                    {project.description}
-                  </p>
-                )}
+        {/* Media Preview Box (Video or Image) */}
+        {project.media && (
+          <div className="relative mt-5 overflow-hidden rounded-lg border-3 border-black bg-black shadow-[4px_4px_0px_#000]">
+            <button
+              type="button"
+              onClick={handleOpenMedia}
+              className="group/media relative block w-full text-left focus:outline-none"
+              aria-label={`View full media for ${project.title}`}
+            >
+              {project.media.type === 'video' ? (
+                <div className="relative aspect-[16/7] w-full overflow-hidden bg-black">
+                  <video
+                    src={project.media.src}
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover/media:scale-105"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                  <div className="absolute top-3 right-3 flex items-center gap-1 rounded border-2 border-black bg-[var(--verse-primary)] px-2 py-0.5 font-comic text-xs tracking-wider text-white shadow-[2px_2px_0px_#000]">
+                    <Play className="h-3 w-3 fill-current" />
+                    <span>LIVE DEMO</span>
+                  </div>
+                </div>
+              ) : (
+                <div className="relative aspect-[16/7] w-full overflow-hidden bg-zinc-900">
+                  <img
+                    src={project.media.src}
+                    alt={project.media.alt || project.title}
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover/media:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                </div>
+              )}
+
+              {/* Expand overlay banner */}
+              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
+                <span className="font-comic text-sm tracking-wider uppercase drop-shadow-[1px_1px_0px_#000]">
+                  CLICK TO EXPAND {project.media.type === 'video' ? 'DEMO' : 'PREVIEW'}
+                </span>
+                <span className="flex h-7 w-7 items-center justify-center rounded border-2 border-black bg-[var(--verse-accent)] text-black shadow-[2px_2px_0px_#000]">
+                  <Maximize2 className="h-3.5 w-3.5" />
+                </span>
               </div>
+            </button>
+          </div>
+        )}
 
-              <div className="flex flex-wrap gap-2">
-                {project.stack.map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-full border border-black/10 bg-white px-3 py-1.5 text-xs font-medium text-[var(--ink)] shadow-[0_6px_14px_rgba(23,31,38,0.04)]"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-[1.5rem] border border-black/10 bg-white/75 p-5 shadow-[0_12px_30px_rgba(23,31,38,0.04)] backdrop-blur">
-              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--muted)]">
-                Key Highlights
+        {/* Project Information */}
+        <div className="mt-6 space-y-4">
+          <div>
+            <h3 className="font-comic text-2xl tracking-wide uppercase text-[var(--verse-text)] glitch-text sm:text-3xl">
+              {project.title}
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--verse-muted)] sm:text-base">
+              {project.summary}
+            </p>
+            {project.description && (
+              <p className="mt-2 text-xs leading-relaxed text-[var(--verse-muted)]/80 sm:text-sm">
+                {project.description}
               </p>
-              <ul className="mt-5 space-y-4 text-sm leading-7 text-[var(--muted)]">
-                {project.highlights.map((highlight) => (
-                  <li key={highlight} className="flex gap-3">
-                    <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--accent)] shadow-[0_0_0_5px_rgba(227,139,44,0.12)]" />
+            )}
+          </div>
+
+          {/* Highlights Box */}
+          {project.highlights && project.highlights.length > 0 && (
+            <div className="rounded-lg border-2 border-black bg-[var(--verse-paper)] p-4 shadow-[3px_3px_0px_#000]">
+              <div className="flex items-center gap-2 font-comic text-sm tracking-wider uppercase text-[var(--verse-secondary)]">
+                <Layers className="h-4 w-4" />
+                <span>ARCHITECTURAL HIGHLIGHTS</span>
+              </div>
+              <ul className="mt-2.5 space-y-2 text-xs leading-relaxed text-[var(--verse-muted)] sm:text-sm">
+                {project.highlights.map((highlight, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5">
+                    <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[var(--verse-primary)]" />
                     <span>{highlight}</span>
                   </li>
                 ))}
               </ul>
-
-              <a className="text-link mt-6" href={project.link} target="_blank" rel="noreferrer">
-                Explore repository
-              </a>
             </div>
+          )}
+
+          {/* Spider-Hero Personality Review */}
+          {heroReview && (
+            <div className="comic-speech p-4 text-[var(--verse-text)] border-2 border-black">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/20 pb-1.5 mb-2">
+                <span className="font-comic text-xs uppercase tracking-wider text-[var(--verse-primary)] flex items-center gap-1.5">
+                  <span className="text-base">{personality?.emblem}</span>
+                  <span>{personality?.hero} ({personality?.alias}):</span>
+                </span>
+                <span className="rounded bg-black px-2 py-0.2 font-comic text-[11px] tracking-wider text-[var(--verse-accent)]">
+                  {heroReview.heroBadge}
+                </span>
+              </div>
+              <p className="font-comic text-base tracking-wide uppercase text-[var(--verse-text)] leading-snug">
+                &ldquo;{heroReview.quote}&rdquo;
+              </p>
+              <p className="mt-1.5 font-tech text-xs leading-relaxed text-[var(--verse-muted)]">
+                {heroReview.analysis}
+              </p>
+            </div>
+          )}
+
+          {/* Tech Stack Comic Badges */}
+          <div className="flex flex-wrap gap-1.5 pt-2">
+            {project.stack.map((item) => (
+              <span
+                key={item}
+                className="rounded border-2 border-black bg-[var(--verse-card)] px-2.5 py-1 font-tech text-xs font-semibold text-[var(--verse-text)] shadow-[2px_2px_0px_#000] hover:bg-[var(--verse-accent)] hover:text-black transition-colors"
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+
+          {/* Actions: GitHub Link & Expand */}
+          <div className="flex flex-wrap items-center gap-3 pt-4 border-t-2 border-black/20">
+            {project.link && (
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noreferrer"
+                className="comic-btn-primary py-2 text-xs"
+                onClick={(e) => triggerThwip(e.clientX, e.clientY, 'GITHUB!')}
+              >
+                <span>EXPLORE REPOSITORY</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            )}
+
+            {project.media && (
+              <button
+                type="button"
+                onClick={handleOpenMedia}
+                className="comic-btn-secondary py-2 text-xs"
+              >
+                <span>EXPAND MEDIA</span>
+                <Maximize2 className="h-3.5 w-3.5" />
+              </button>
+            )}
           </div>
         </div>
       </article>
 
-      {isOpen && <ProjectMediaModal project={project} onClose={() => setIsOpen(false)} theme={theme} />}
+      {/* Fullscreen Media Modal */}
+      {project.media && (
+        <MediaModal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          title={project.title}
+          subtitle={`${project.period} • ${project.dimension || 'Project Showcase'}`}
+          media={project.media}
+          badge={`ISSUE ${project.issueNumber || ''}`}
+          details={project.summary}
+          link={project.link}
+        />
+      )}
     </>
   )
 }
-
-export default ProjectCard

@@ -1,50 +1,160 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --color-sand: #f4ede1;
-  --color-paper: #fffaf2;
-  --color-ink: #171f26;
-  --color-muted: #5d6570;
-  --color-accent: #e38b2c;
-  --color-accent-dark: #bf6a11;
+  --font-comic: 'Bangers', cursive, sans-serif;
+  --font-tag: 'Permanent Marker', cursive, sans-serif;
+  --font-tech: 'Space Grotesk', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+
+  --color-verse-primary: var(--verse-primary);
+  --color-verse-secondary: var(--verse-secondary);
+  --color-verse-accent: var(--verse-accent);
+  --color-verse-dark: var(--verse-dark);
+  --color-verse-paper: var(--verse-paper);
+  --color-verse-card: var(--verse-card);
+  --color-verse-border: var(--verse-border);
+  --color-verse-text: var(--verse-text);
+  --color-verse-muted: var(--verse-muted);
 }
 
 :root {
-  --sand: #f4ede1;
-  --paper: #fffaf2;
-  --surface: #ffffff;
-  --surface-soft: #f8f4ec;
-  --surface-rgb: 255, 255, 255;
-  --ink: #171f26;
-  --muted: #5d6570;
-  --accent: #e38b2c;
-  --accent-dark: #bf6a11;
-  --line: rgba(23, 31, 38, 0.1);
-  --strong: #171f26;
-  --on-strong: #fffaf2;
+  /* Default: Earth-1610 (Miles Morales) - Dark Mode default for immersive Spider-Verse */
+  --verse-primary: #ff0055;
+  --verse-secondary: #00f0ff;
+  --verse-accent: #ffe600;
+  --verse-dark: #0a0a14;
+  --verse-paper: #0e0e1a;
+  --verse-card: #141428;
+  --verse-card-hover: #1c1c38;
+  --verse-border: #000000;
+  --verse-text: #ffffff;
+  --verse-muted: #9faec2;
+  --verse-halftone-color: rgba(255, 0, 85, 0.12);
+  --verse-glow: rgba(255, 0, 85, 0.4);
+
   font-family: 'Outfit', sans-serif;
-  color: var(--ink);
-  background: var(--sand);
+  color: var(--verse-text);
+  background-color: var(--verse-dark);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-[data-theme='dark'] {
-  --sand: #081316;
-  --paper: #0f1d22;
-  --surface: #15272d;
-  --surface-soft: #1b3138;
-  --surface-rgb: 21, 39, 45;
-  --ink: #eefbfb;
-  --muted: #9cb9bc;
-  --accent: #4db8a7;
-  --accent-dark: #7de0cf;
-  --line: rgba(197, 231, 230, 0.16);
-  --strong: #061015;
-  --on-strong: #f2fffe;
+/* Light / Comic Print Mode (Newsprint Comic Book) */
+[data-theme='light'] {
+  --verse-dark: #fbf8ef;
+  --verse-paper: #fffef7;
+  --verse-card: #ffffff;
+  --verse-card-hover: #fcf8ee;
+  --verse-text: #111116;
+  --verse-muted: #4a5568;
+  --verse-halftone-color: rgba(0, 0, 0, 0.08);
+  --verse-glow: rgba(255, 0, 85, 0.25);
+}
+
+/* Earth-50101 (Pavitr Prabhakar / Spider-Man India - Mumbattan) */
+[data-universe='earth-50101'] {
+  --verse-primary: #ff5500;
+  --verse-secondary: #00e5ff;
+  --verse-accent: #ffd000;
+  --verse-glow: rgba(255, 85, 0, 0.45);
+}
+[data-universe='earth-50101'][data-theme='dark'] {
+  --verse-dark: #120904;
+  --verse-paper: #1b0e08;
+  --verse-card: #27140b;
+  --verse-card-hover: #361c10;
+  --verse-text: #fff6ee;
+  --verse-muted: #d0ab91;
+  --verse-halftone-color: rgba(255, 85, 0, 0.16);
+}
+[data-universe='earth-50101'][data-theme='light'] {
+  --verse-dark: #fff8f0;
+  --verse-paper: #ffffff;
+  --verse-card: #ffffff;
+  --verse-card-hover: #fff0e0;
+  --verse-text: #1f0b02;
+  --verse-muted: #6e4634;
+  --verse-halftone-color: rgba(255, 85, 0, 0.1);
+}
+
+/* Earth-65 (Spider-Gwen) */
+[data-universe='earth-65'] {
+  --verse-primary: #ff4d94;
+  --verse-secondary: #2ee6ca;
+  --verse-accent: #b5179e;
+  --verse-glow: rgba(255, 77, 148, 0.4);
+}
+[data-universe='earth-65'][data-theme='dark'] {
+  --verse-dark: #12081f;
+  --verse-paper: #190d2b;
+  --verse-card: #22123b;
+  --verse-card-hover: #2d184e;
+  --verse-text: #fdf4ff;
+  --verse-muted: #b9a7d0;
+  --verse-halftone-color: rgba(46, 230, 202, 0.12);
+}
+[data-universe='earth-65'][data-theme='light'] {
+  --verse-dark: #faf5ff;
+  --verse-paper: #ffffff;
+  --verse-card: #ffffff;
+  --verse-card-hover: #f5ebfc;
+  --verse-text: #190928;
+  --verse-muted: #604a75;
+  --verse-halftone-color: rgba(181, 23, 158, 0.08);
+}
+
+/* Earth-138 (Spider-Punk / Hobie Brown) */
+[data-universe='earth-138'] {
+  --verse-primary: #ffe600;
+  --verse-secondary: #ff1e27;
+  --verse-accent: #00f7ff;
+  --verse-glow: rgba(255, 230, 0, 0.4);
+}
+[data-universe='earth-138'][data-theme='dark'] {
+  --verse-dark: #0d0d0d;
+  --verse-paper: #161616;
+  --verse-card: #1f1f1f;
+  --verse-card-hover: #292929;
+  --verse-text: #f5f5f5;
+  --verse-muted: #a3a3a3;
+  --verse-halftone-color: rgba(255, 230, 0, 0.12);
+}
+[data-universe='earth-138'][data-theme='light'] {
+  --verse-dark: #f5f2eb;
+  --verse-paper: #faf8f3;
+  --verse-card: #ffffff;
+  --verse-card-hover: #f0ecdf;
+  --verse-text: #0d0d0d;
+  --verse-muted: #525252;
+  --verse-halftone-color: rgba(255, 30, 39, 0.08);
+}
+
+/* Earth-928 (Spider-Man 2099 / Miguel O'Hara) */
+[data-universe='earth-928'] {
+  --verse-primary: #ff1744;
+  --verse-secondary: #0070f3;
+  --verse-accent: #ff9100;
+  --verse-glow: rgba(255, 23, 68, 0.4);
+}
+[data-universe='earth-928'][data-theme='dark'] {
+  --verse-dark: #060914;
+  --verse-paper: #0b1124;
+  --verse-card: #101a36;
+  --verse-card-hover: #16244c;
+  --verse-text: #e6f1ff;
+  --verse-muted: #8ca3cf;
+  --verse-halftone-color: rgba(0, 112, 243, 0.14);
+}
+[data-universe='earth-928'][data-theme='light'] {
+  --verse-dark: #f0f4fa;
+  --verse-paper: #ffffff;
+  --verse-card: #ffffff;
+  --verse-card-hover: #e5edf8;
+  --verse-text: #060c1d;
+  --verse-muted: #485c7b;
+  --verse-halftone-color: rgba(0, 112, 243, 0.08);
 }
 
 html {
@@ -54,134 +164,333 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  color: var(--ink);
-  background:
-    radial-gradient(circle at top left, rgba(227, 139, 44, 0.16), transparent 22%),
-    linear-gradient(180deg, #f6f0e7 0%, #efe7da 100%);
+  background-color: var(--verse-dark);
+  color: var(--verse-text);
+  overflow-x: hidden;
 }
 
-[data-theme='dark'] body {
-  background:
-    radial-gradient(circle at top left, rgba(77, 184, 167, 0.18), transparent 20%),
-    radial-gradient(circle at top right, rgba(50, 130, 145, 0.2), transparent 24%),
-    linear-gradient(180deg, #071014 0%, #0d191d 100%);
+/* Comic Fonts */
+.font-comic {
+  font-family: 'Bangers', cursive, sans-serif;
+  letter-spacing: 0.05em;
 }
 
-h1,
-h2,
-h3 {
+.font-tag {
+  font-family: 'Permanent Marker', cursive, sans-serif;
+}
+
+.font-tech {
   font-family: 'Space Grotesk', sans-serif;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* Halftone Ben-Day Dot Patterns */
+.bg-halftone-dots {
+  background-image: radial-gradient(var(--verse-halftone-color) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
 }
 
-#root {
-  min-height: 100vh;
+.bg-comic-stripes {
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(0, 0, 0, 0.05) 10px,
+    rgba(0, 0, 0, 0.05) 20px
+  );
 }
 
-.section-label {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.32em;
+[data-theme='dark'] .bg-comic-stripes {
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(255, 255, 255, 0.03) 10px,
+    rgba(255, 255, 255, 0.03) 20px
+  );
+}
+
+/* Cyber Grid Pattern */
+.bg-cyber-grid {
+  background-image: linear-gradient(to right, rgba(0, 240, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Comic Border & Shadow Blocks */
+.comic-panel {
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0px #000000;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.comic-panel:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px var(--verse-primary);
+}
+
+.comic-panel-static {
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0px #000000;
+}
+
+/* Comic Buttons */
+.comic-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: 'Bangers', cursive, sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
+  background-color: var(--verse-primary);
+  color: #ffffff !important;
+  border: 3px solid #000000;
+  box-shadow: 5px 5px 0px #000000;
+  padding: 0.75rem 1.6rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
 }
 
-@layer components {
-  a.btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 9999px;
-    padding: 0.75rem 1.5rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-    background-color: var(--strong);
-    color: var(--on-strong) !important;
-    transition:
-      transform 150ms ease,
-      background-color 150ms ease,
-      color 150ms ease;
+.comic-btn-primary:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0px #000000;
+  filter: brightness(1.08);
+}
+
+.comic-btn-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #000000;
+}
+
+.comic-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: 'Bangers', cursive, sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background-color: var(--verse-card);
+  color: var(--verse-text) !important;
+  border: 3px solid #000000;
+  box-shadow: 5px 5px 0px #000000;
+  padding: 0.75rem 1.6rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.comic-btn-secondary:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0px var(--verse-secondary);
+  background-color: var(--verse-card-hover);
+}
+
+.comic-btn-secondary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #000000;
+}
+
+.comic-btn-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: 'Bangers', cursive, sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background-color: var(--verse-accent);
+  color: #000000 !important;
+  border: 3px solid #000000;
+  box-shadow: 5px 5px 0px #000000;
+  padding: 0.75rem 1.6rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.comic-btn-accent:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0px #000000;
+}
+
+.comic-btn-accent:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #000000;
+}
+
+/* Comic Narrative Caption Ribbon */
+.narrative-box {
+  background-color: var(--verse-accent);
+  color: #000000;
+  border: 2px solid #000000;
+  box-shadow: 3px 3px 0px #000000;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  padding: 0.35rem 0.8rem;
+  display: inline-block;
+}
+
+/* Chromatic Aberration / RGB Glitch Text */
+.glitch-text {
+  position: relative;
+  text-shadow: 2px 2px 0px var(--verse-primary), -2px -2px 0px var(--verse-secondary);
+}
+
+.glitch-text-sm {
+  position: relative;
+  text-shadow: 1.5px 1.5px 0px var(--verse-primary), -1.5px -1.5px 0px var(--verse-secondary);
+}
+
+/* Comic Sound Effect Burst Sticker */
+.sfx-sticker {
+  font-family: 'Bangers', cursive, sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-4deg);
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0px #000;
+  text-transform: uppercase;
+  user-select: none;
+  transition: transform 0.2s ease;
+}
+
+.sfx-sticker:hover {
+  transform: scale(1.1) rotate(2deg);
+}
+
+/* Spider-Verse Web Pattern Overlay */
+.spider-web-bg {
+  background-image: radial-gradient(circle at 100% 0%, rgba(255, 0, 85, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 0% 100%, rgba(0, 240, 255, 0.08) 0%, transparent 50%);
+}
+
+/* Comic Speech Bubble */
+.comic-speech {
+  position: relative;
+  background: var(--verse-card);
+  border: 3px solid #000;
+  border-radius: 12px;
+  box-shadow: 5px 5px 0px #000;
+}
+
+.comic-speech::after {
+  content: '';
+  position: absolute;
+  bottom: -14px;
+  left: 30px;
+  border-width: 14px 12px 0;
+  border-style: solid;
+  border-color: #000 transparent;
+  display: block;
+  width: 0;
+}
+
+/* Spider Glitch keyframe */
+@keyframes verse-glitch {
+  0% {
+    transform: translate(0);
   }
-
-  a.btn-primary:hover {
-    transform: translateY(-2px);
-    background-color: var(--accent-dark);
-    color: var(--on-strong) !important;
+  20% {
+    transform: translate(-2px, 2px);
   }
-
-  .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 9999px;
-    border: 1px solid var(--line);
-    background-color: var(--surface);
-    padding: 0.75rem 1.5rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--ink);
-    transition:
-      transform 150ms ease,
-      border-color 150ms ease,
-      background-color 150ms ease,
-      color 150ms ease;
+  40% {
+    transform: translate(-1px, -1px);
   }
-
-  .btn-secondary:hover {
-    transform: translateY(-2px);
-    border-color: var(--accent);
-    background-color: var(--surface-soft);
-    color: var(--ink);
+  60% {
+    transform: translate(2px, 1px);
   }
-
-  .text-link {
-    @apply inline-flex items-center text-sm font-semibold text-[var(--ink)] transition;
+  80% {
+    transform: translate(1px, -2px);
   }
-
-  .text-link:hover {
-    @apply text-[var(--accent-dark)];
+  100% {
+    transform: translate(0);
   }
 }
 
-[data-theme='dark'] .bg-\[var\(--ink\)\] {
-  background-color: var(--strong) !important;
+.animate-verse-glitch {
+  animation: verse-glitch 0.3s ease infinite;
 }
 
-[data-theme='dark'] .text-\[var\(--paper\)\] {
-  color: var(--on-strong) !important;
+/* Floating animation for comic stickers */
+@keyframes comic-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
 }
 
-[data-theme='dark'] .bg-white {
-  background-color: var(--surface) !important;
+.animate-comic-float {
+  animation: comic-float 4s ease-in-out infinite;
 }
 
-[data-theme='dark'] .bg-white\/70 {
-  background-color: rgba(var(--surface-rgb), 0.72) !important;
+/* THWIP click particle animation */
+@keyframes thwip-burst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.6) rotate(-10deg);
+  }
+  50% {
+    transform: translate(-50%, -80%) scale(1.2) rotate(10deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -120%) scale(1.4) rotate(0deg);
+  }
 }
 
-[data-theme='dark'] .bg-white\/75 {
-  background-color: rgba(var(--surface-rgb), 0.76) !important;
+.animate-thwip {
+  animation: thwip-burst 0.7s ease-out forwards;
 }
 
-[data-theme='dark'] .bg-white\/80 {
-  background-color: rgba(var(--surface-rgb), 0.8) !important;
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-33.333%);
+  }
 }
 
-[data-theme='dark'] .bg-white\/85 {
-  background-color: rgba(var(--surface-rgb), 0.86) !important;
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px var(--verse-glow);
+  }
+  50% {
+    box-shadow: 0 0 30px var(--verse-glow), 0 0 45px var(--verse-secondary);
+  }
 }
 
-[data-theme='dark'] .bg-\[\#f8f4ec\] {
-  background-color: var(--surface-soft) !important;
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
 }
 
-[data-theme='dark'] .border-black\/8,
-[data-theme='dark'] .border-black\/10,
-[data-theme='dark'] .border-black\/12,
-[data-theme='dark'] .border-black\/15 {
-  border-color: var(--line) !important;
+/* Custom Scrollbar in Comic Style */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--verse-dark);
+  border-left: 2px solid #000;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--verse-primary);
+  border: 2px solid #000;
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--verse-accent);
 }

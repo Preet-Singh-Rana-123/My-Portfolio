@@ -238,15 +238,8 @@ async function fetchGeeksforGeeks(username) {
 }
 
 async function handleCodingProfiles(requestUrl, response) {
-  const leetcode = requestUrl.searchParams.get('leetcode')
-  const geeksforgeeks = requestUrl.searchParams.get('geeksforgeeks')
-
-  if (!leetcode || !geeksforgeeks) {
-    sendJson(response, 400, {
-      error: 'Both leetcode and geeksforgeeks usernames are required.',
-    })
-    return
-  }
+  const leetcode = requestUrl.searchParams.get('leetcode') || 'preet-singh-rana-123'
+  const geeksforgeeks = requestUrl.searchParams.get('geeksforgeeks') || 'preetrana1263'
 
   const [leetcodeResult, gfgResult] = await Promise.allSettled([
     fetchLeetCode(leetcode),

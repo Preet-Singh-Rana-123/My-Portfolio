@@ -55,8 +55,26 @@ function StatPill({ label, value }) {
   )
 }
 
+function computeLegacyArcSegments(segments, total) {
+  let currentAngle = 0
+  return segments.map((segment) => {
+    const startAngle = currentAngle
+    const angle = total ? (segment.value / total) * 360 : 0
+    const endAngle = currentAngle + angle
+    currentAngle = endAngle
+
+    return {
+      ...segment,
+      startAngle,
+      endAngle,
+      path: describeArc(70, 70, 48, startAngle, endAngle),
+    }
+  })
+}
+
 function DifficultyChart({ segments, available, theme }) {
   const isDark = theme === 'dark'
+  const [activeSegment, setActiveSegment] = useState(null)
 
   if (!available) {
     return (
@@ -73,21 +91,7 @@ function DifficultyChart({ segments, available, theme }) {
   }
 
   const total = segments.reduce((sum, segment) => sum + segment.value, 0)
-  const [activeSegment, setActiveSegment] = useState(null)
-  let currentAngle = 0
-  const arcSegments = segments.map((segment) => {
-    const startAngle = currentAngle
-    const angle = total ? (segment.value / total) * 360 : 0
-    const endAngle = currentAngle + angle
-    currentAngle = endAngle
-
-    return {
-      ...segment,
-      startAngle,
-      endAngle,
-      path: describeArc(70, 70, 48, startAngle, endAngle),
-    }
-  })
+  const arcSegments = computeLegacyArcSegments(segments, total)
   const activeItem = activeSegment ?? null
 
   return (
